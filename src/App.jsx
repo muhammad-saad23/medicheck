@@ -7,46 +7,46 @@ function App() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Artificial delay to show off the cool logo loader
-    const timer = setTimeout(() => setLoading(false), 2000);
+    const timer = setTimeout(() => setLoading(false), 1000);
     return () => clearTimeout(timer);
   }, []);
 
+  if (loading) return <Loader />;
+
   return (
-    <div className="min-h-screen bg-[#F8FAFF] overflow-x-hidden relative">
-      {loading ? (
-        <Loader />
-      ) : (
-        <>
-          {/* Modern Background Graphics */}
-          <div className="absolute top-0 left-0 w-full h-[500px] bg-gradient-to-br from-blue-700 to-indigo-900 -skew-y-3 origin-top-left -z-0 shadow-2xl"></div>
+    <div className="min-h-screen bg-slate-50 relative font-sans overflow-x-hidden">
+      {/* Background: Solid Gradient for better visibility */}
+      <div className="absolute top-0 left-0 w-full h-[450px] bg-gradient-to-b from-blue-700 to-blue-900 shadow-lg"></div>
+      
+      {/* Navbar ko top pe rakha hai */}
+      <Navbar />
+
+      <main className="relative z-10 container mx-auto px-4 py-6">
+        <header className="text-center mb-8">
+          <span className="inline-block bg-white/20 backdrop-blur-md text-white px-4 py-1.5 rounded-full text-[10px] font-bold tracking-widest uppercase border border-white/20">
+            Clinic Pre-Check System
+          </span>
           
-          <Navbar />
+          {/* Text color forced to white for contrast */}
+          <h1 className="text-white text-3xl md:text-5xl font-black mt-6 mb-3 tracking-tight leading-tight">
+            Tabiyat theek nahi <br className="hidden md:block"/> lag rahi?
+          </h1>
+          
+          <p className="text-blue-50 text-base md:text-lg max-w-lg mx-auto opacity-90 leading-relaxed px-4">
+            Apni problem select karein aur clinic se <b>WhatsApp</b> par appointment hasil karein.
+          </p>
+        </header>
 
-          <main className="relative z-10 px-6 pt-10 pb-20">
-            <header className="text-center mb-12">
-              <span className="bg-blue-400/20 text-blue-100 px-4 py-1.5 rounded-full text-sm font-semibold tracking-wide uppercase">
-                AI Health Assistant
-              </span>
-              <h1 className="text-white text-4xl md:text-6xl font-black mt-6 mb-4 tracking-tight">
-                Feeling Unwell?
-              </h1>
-              <p className="text-blue-100 text-lg md:text-xl max-w-2xl mx-auto opacity-90">
-                Identify your health issues in 30 seconds and connect with verified doctors across Pakistan.
-              </p>
-            </header>
+        {/* Checker Box */}
+        <section className="flex justify-center items-start">
+          <SymptomChecker />
+        </section>
 
-            <section className="max-w-4xl mx-auto">
-              <SymptomChecker />
-            </section>
-
-            <footer className="mt-20 text-center text-slate-400 text-sm">
-              <p>© 2024 MediCheck Pakistan. All rights reserved.</p>
-              <p className="mt-2">Disclaimer: This is for informational purposes and not a substitute for professional medical advice.</p>
-            </footer>
-          </main>
-        </>
-      )}
+        <footer className="mt-12 text-center text-slate-400 pb-10">
+          <p className="text-sm font-semibold uppercase tracking-wider">© 2025 MediCheck Clinic</p>
+        
+        </footer>
+      </main>
     </div>
   );
 }

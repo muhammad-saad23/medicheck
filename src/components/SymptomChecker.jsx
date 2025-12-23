@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import ResultCard from './ResultCard';
 
 const SymptomChecker = () => {
   const [step, setStep] = useState(1);
@@ -9,92 +10,68 @@ const SymptomChecker = () => {
     setStep(step + 1);
   };
 
-  const reset = () => {
-    setStep(1);
-    setData({ issue: '', duration: '', severity: '' });
-  };
-
   return (
-    <div className="max-w-xl mx-auto mt-10 p-6 bg-white rounded-3xl shadow-2xl shadow-blue-100 border border-blue-50">
-      {/* Progress Bar */}
-      <div className="w-full bg-blue-50 h-2 rounded-full mb-8">
-        <div 
-          className="bg-blue-600 h-2 rounded-full transition-all duration-500" 
-          style={{ width: `${(step / 4) * 100}%` }}
-        ></div>
+    <div className="w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-white/50 p-6 md:p-10 transition-all duration-500">
+      {/* Step Progress Bar Inside Box */}
+      <div className="flex gap-2 mb-8">
+        {[1, 2, 3, 4].map((s) => (
+          <div key={s} className={`h-1.5 flex-1 rounded-full ${step >= s ? 'bg-blue-600' : 'bg-blue-100'}`} />
+        ))}
       </div>
 
       {step === 1 && (
         <div className="animate-fadeIn">
-          <h2 className="text-2xl font-bold text-slate-800 mb-6">What problem are you facing?</h2>
-          <div className="grid grid-cols-1 gap-4">
-            {['Physical Pain', 'Skin Issue', 'Tooth Problem', 'General Fever'].map((item) => (
+          <h2 className="text-xl md:text-2xl font-black text-slate-800 mb-2">Aap ko kis qisam ka masla hai?</h2>
+          <p className="text-slate-400 text-sm mb-6">Neeche diye gaye options mein se select karein:</p>
+          <div className="space-y-3">
+            {[
+              { id: '1', label: 'Joints / Ghutno ka dard' },
+              { id: '2', label: 'Skin ya allergy problem' },
+              { id: '3', label: 'Dental / Daant ka masla' },
+              { id: '4', label: 'Bukhar, flu ya weakness' }
+            ].map((item) => (
               <button 
-                key={item}
-                onClick={() => nextStep('issue', item)}
-                className="p-4 text-left border-2 border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all font-medium text-slate-700"
+                key={item.id} 
+                onClick={() => nextStep('issue', item.label)}
+                className="w-full p-4 text-left border-2 border-slate-50 rounded-2xl hover:border-blue-500 hover:bg-blue-50 transition-all font-bold text-slate-700 flex justify-between items-center group"
               >
-                {item}
+                {item.label}
+                <span className="text-blue-300 group-hover:translate-x-1 transition-transform">→</span>
               </button>
             ))}
           </div>
         </div>
       )}
 
+      {/* Steps 2 and 3 follow same logic as before but with p-4 padding... */}
       {step === 2 && (
-        <div className="animate-fadeIn">
-          <h2 className="text-2xl font-bold text-slate-800 mb-6">Since when?</h2>
-          <div className="grid grid-cols-1 gap-4">
-            {['Just today', '2-3 Days', 'More than a week'].map((time) => (
-              <button 
-                key={time}
-                onClick={() => nextStep('duration', time)}
-                className="p-4 text-left border-2 border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all font-medium text-slate-700"
-              >
-                {time}
-              </button>
-            ))}
-          </div>
-        </div>
+         <div className="animate-fadeIn">
+            <h2 className="text-xl md:text-2xl font-black text-slate-800 mb-6">Yeh masla kab se hai?</h2>
+            <div className="space-y-3">
+               {['Aaj se', '2-3 Din se', '1 Hafte se zyada'].map((time) => (
+                  <button key={time} onClick={() => nextStep('duration', time)} className="w-full p-4 text-left border-2 border-slate-50 rounded-2xl hover:border-blue-500 hover:bg-blue-50 transition-all font-bold text-slate-700">
+                     {time}
+                  </button>
+               ))}
+            </div>
+         </div>
       )}
 
       {step === 3 && (
-        <div className="animate-fadeIn">
-          <h2 className="text-2xl font-bold text-slate-800 mb-6">How severe is it?</h2>
-          <div className="grid grid-cols-2 gap-4">
-            {['Mild', 'Severe'].map((lvl) => (
-              <button 
-                key={lvl}
-                onClick={() => nextStep('severity', lvl)}
-                className="p-8 text-center border-2 border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all font-bold text-slate-700"
-              >
-                {lvl}
-              </button>
-            ))}
-          </div>
-        </div>
+         <div className="animate-fadeIn text-center">
+            <h2 className="text-xl md:text-2xl font-black text-slate-800 mb-2">Takleef kitni zyada hai?</h2>
+            <p className="text-slate-400 text-sm mb-8">Hamein sahi condition batayein</p>
+            <div className="grid grid-cols-2 gap-4">
+               {['Mild', 'Severe'].map((lvl) => (
+                  <button key={lvl} onClick={() => nextStep('severity', lvl)} className="p-6 border-2 border-slate-50 rounded-2xl hover:border-blue-500 hover:bg-blue-50 transition-all font-black text-slate-700">
+                     {lvl}
+                  </button>
+               ))}
+            </div>
+         </div>
       )}
 
-      {step === 4 && (
-        <div className="text-center animate-fadeIn">
-          <div className="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-            </svg>
-          </div>
-          <h2 className="text-3xl font-bold text-slate-800 mb-2">Analysis Complete</h2>
-          <p className="text-slate-500 mb-8">Based on your <b>{data.issue}</b> symptoms, we recommend a clinical consultation.</p>
-          
-          <a 
-            href={`https://wa.me/923000000000?text=Hi, I have ${data.issue} for ${data.duration}. It is ${data.severity}. I want to book an appointment.`}
-            className="inline-flex items-center justify-center w-full bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-6 rounded-xl transition-all shadow-lg shadow-green-200"
-          >
-            <span className="mr-2">👉 Book via WhatsApp</span>
-          </a>
-          
-          <button onClick={reset} className="mt-6 text-sm text-slate-400 hover:underline">Start over</button>
-        </div>
-      )}
+      {step === 4 && <ResultCard data={data} onReset={() => setStep(1)} />}
     </div>
   );
 };
